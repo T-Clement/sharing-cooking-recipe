@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\RecipeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,3 +13,10 @@ Route::get('/api/health', function () {
         'status' => 'ok'
     ]);
 });
+
+Route::apiResource('/api/recipes', RecipeController::class)
+    ->only([
+        'index',
+        'store',
+        'show',
+    ]);

@@ -14,6 +14,15 @@ class RecipeIngredientResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'position' => $this->position,
+            'quantity' => $this->quantity !== null
+                ? (float) $this->quantity
+                : null,
+            'unit' => $this->unit,
+            'name' => $this->name,
+            'original_text' => $this->original_text,
+        ];
     }
 }
