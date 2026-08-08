@@ -8,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useEffect, useState } from 'react';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -29,6 +30,35 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+
+  const [status, setStatus] = useState('Chargement ...');
+
+  useEffect(() => {
+    const checkApi = async () => {
+      try {
+        const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/api/health`);
+
+
+        if(!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        setStatus(data.status === 'ok' ? 'API connectée ✅' : 'Réponse inattendue');
+
+
+      } catch {
+        setStatus('API inaccessible ❌');
+      }
+    };
+
+    checkApi();
+  }, []);
+
+
+
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -42,6 +72,11 @@ export default function HomeScreen() {
         <ThemedText type="code" style={styles.code}>
           get started
         </ThemedText>
+        
+        <ThemedText type="code" style={styles.code}>
+          {status}
+        </ThemedText>
+
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
@@ -54,6 +89,8 @@ export default function HomeScreen() {
             hint={<ThemedText type="code">npm run reset-project</ThemedText>}
           />
         </ThemedView>
+
+
 
         {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
