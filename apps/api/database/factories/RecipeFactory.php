@@ -18,7 +18,12 @@ class RecipeFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->sentence(3),
+            'description' => fake()->optional()->paragraph(),
+            'servings' => fake()->numberBetween(1, 8),
+            'prep_time_minutes' => fake()->numberBetween(5, 60),
+            'cook_time_minutes' => fake()->numberBetween(5, 120),
+            'source_url' => fake()->optional()->url(),
         ];
     }
 }
