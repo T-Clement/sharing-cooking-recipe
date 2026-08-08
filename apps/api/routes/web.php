@@ -8,15 +8,3 @@ Route::get('/', function () {
 });
 
 
-Route::get('/api/health', function () {
-    return response()->json([
-        'status' => 'ok'
-    ]);
-});
-
-Route::apiResource('/api/recipes', RecipeController::class)
-    ->only([
-        'index',
-        'store',
-        'show',
-    ]);
